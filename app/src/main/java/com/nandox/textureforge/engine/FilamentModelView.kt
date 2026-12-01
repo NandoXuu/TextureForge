@@ -10,7 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
-import com.google.android.filament.Filament
+import com.google.android.filament.utils.Utils
 import com.google.android.filament.utils.ModelViewer
 import java.nio.ByteBuffer
 
@@ -127,7 +127,7 @@ private object FilamentBootstrap {
     @Synchronized
     fun ensureInitialized() {
         if (!initialized) {
-            Filament.init()
+            Utils.init()
             initialized = true
         }
     }
