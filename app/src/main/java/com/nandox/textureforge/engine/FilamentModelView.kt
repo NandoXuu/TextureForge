@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.google.android.filament.Filament
 import com.google.android.filament.utils.ModelViewer
 import java.nio.ByteBuffer
 
@@ -22,6 +23,7 @@ fun FilamentModelView(uri: Uri?, modifier: Modifier = Modifier, onStatus: (Strin
         modifier = modifier,
         factory = { ctx ->
             SurfaceView(ctx).also { surface ->
+                FilamentBootstrap.ensureInitialized()
                 holder = ViewportHolder(ctx, surface, onStatus)
             }
         },
@@ -114,5 +116,19 @@ private class ViewportHolder(context: Context, private val surface: SurfaceView,
         Choreographer.getInstance().removeFrameCallback(this)
         // ModelViewer registers its own detach listener and destroys the Filament engine
         // when Android removes this SurfaceView from the window.
+    }
+}
+
+
+private object FilamentBootstrap {
+    @Volatile
+    private var initialized = false
+
+    @Synchronized
+    fun ensureInitialized() {
+        if (!initialized) {
+            Filament.init()
+            initialized = true
+        }
     }
 }
